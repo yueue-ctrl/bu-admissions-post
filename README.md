@@ -14,7 +14,7 @@ Open http://localhost:8000 in Chrome. No build step or dependencies are required
 
 ## Video export
 
-Click **Export loop** to record one 15-second rotation at **1080 × 1350**, targeting **30 fps**, with collision audio. Recording starts immediately from the composed opening layout, without the preview’s opening hold and downloads automatically when finished. **Stop recording** saves the current recording early. MP4 is used when supported by the browser; otherwise the export uses WebM.
+Click **Start recording** to record the current poster at **1080 × 1350**, targeting **30 fps**, with collision audio. There is no preset duration or automatic stop. Click **Stop & export** whenever you are finished to download the recorded video. The elapsed recording time is displayed beside the button. MP4 is used when supported by the browser; otherwise the export uses WebM.
 
 Keep the tab visible while recording. Audio is enabled by default and starts after the first browser interaction. Use the speaker icon to mute or unmute preview audio; exporting enables audio for the recording.
 
