@@ -78,7 +78,9 @@ html,body{background:#fff}.deadline .date .day,.fragment[data-role="deadline"] .
 .programs{--program-type:24px}
 .programs h2,.programs li,.deadline .label,.fragment[data-role="deadline"] .label{font-size:24px}
 
-.deadline .date .month,.fragment[data-role="deadline"] .date .month{font-size:42pt;font-weight:var(--display-weight)}
+.deadline .date .month,.fragment[data-role="deadline"] .date .month{font-size:40pt;font-weight:var(--display-weight)}
+
+.programs{--program-type:22pt}.programs h2,.programs li{font-size:22pt}
 </style></head><body data-font="inter"><div class="workspace"><nav class="font-toolbar" aria-label="Preview controls"><button id="sound-switch" type="button" aria-pressed="true" aria-label="Mute collision sounds" title="Mute collision sounds"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 6 8H3v8h3l5 4Z"/><g class="sound-waves"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g><path class="sound-slash" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="export-video" type="button" aria-pressed="false" aria-label="Export a 60-second video with sound"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span class="export-label">Export 60s</span></button><span id="export-status" role="status" aria-live="polite"></span></nav><main class="frame"><article class="poster" aria-label="Boston University, School of Visual Arts. 2027 MFA Admissions. Application Deadline: January 15.">
 <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div class="region side-a"><div class="board">
@@ -155,7 +157,7 @@ const SweepPhysics=(()=>{
 
 const CutGrid=(()=>{
  const W=1080,H=1350,M=48,G=14,C=6,R=12,CW=(W-2*M-(C-1)*G)/C,RH=(H-2*M-(R-1)*G)/R;
- const definitions={title:{side:-1,variants:[[4,4],[5,4],[6,4]],along:140},bu:{side:-1,variants:[[1,1]],along:430},school:{side:-1,variants:[[2,1]],along:-380},programs:{side:1,variants:[[2,5],[3,5],[4,5]],along:-180},deadline:{side:1,variants:[[2,2]],along:370}};
+ const definitions={title:{side:-1,variants:[[4,4],[5,4],[6,4]],along:140},bu:{side:-1,variants:[[1,1]],along:430},school:{side:-1,variants:[[2,1]],along:-380},programs:{side:1,variants:[[2,6],[3,6],[4,6]],along:-180},deadline:{side:1,variants:[[2,2]],along:370}};
  function rect(p){return{x:M+p.x*(CW+G),y:M+p.y*(RH+G),width:p.w*CW+(p.w-1)*G,height:p.h*RH+(p.h-1)*G}}
  function direction(angle){const a=angle*Math.PI/180;return{dx:Math.sin(a),dy:-Math.cos(a),nx:Math.cos(a),ny:Math.sin(a)}}
  function clearance(p,side,angle){const r=rect(p),n=direction(angle);return Math.min(...[[r.x,r.y],[r.x+r.width,r.y],[r.x,r.y+r.height],[r.x+r.width,r.y+r.height]].map(([x,y])=>side*((x-W/2)*n.nx+(y-H/2)*n.ny)))}
@@ -174,7 +176,7 @@ const CutGrid=(()=>{
 const $=s=>document.querySelector(s),frame=$('.frame'),poster=$('.poster'),layer=$('.needle-layer'),line=$('.needle'),hit=$('.needle-hit'),knob=$('.needle-knob'),sideA=$('.side-a'),sideB=$('.side-b');
 const ids=Object.keys(CutGrid.definitions),tiles=Object.fromEntries(ids.map(id=>[id,$(`[data-id="${id}"]`)]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const collisionAudio=new CollisionAudio();
-const OPENING_ANGLE=0,OPENING={bu:{x:0,y:0,w:1,h:1},school:{x:1,y:0,w:2,h:1},title:{x:0,y:3,w:4,h:4},programs:{x:4,y:3,w:2,h:5},deadline:{x:3,y:9,w:2,h:2}};
+const OPENING_ANGLE=0,OPENING={bu:{x:0,y:0,w:1,h:1},school:{x:1,y:0,w:2,h:1},title:{x:0,y:3,w:4,h:4},programs:{x:4,y:3,w:2,h:6},deadline:{x:3,y:9,w:2,h:2}};
 const parameters=new URLSearchParams(location.search);let angle=parameters.has('angle')?Number(parameters.get('angle')):OPENING_ANGLE;if(!Number.isFinite(angle))angle=OPENING_ANGLE;
 let playing=!reduce&&!parameters.has('paused'),placements={},animations=[],lastTime=null,drag=null,updates=0,openingHold=0;
 const norm=a=>((a%360)+360)%360;
